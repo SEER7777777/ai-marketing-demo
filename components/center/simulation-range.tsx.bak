@@ -1,0 +1,79 @@
+"use client";
+
+import { Badge } from "@/components/ui/badge";
+import { SectionCard } from "@/components/section-card";
+import { SourceChips } from "@/components/source-chips";
+import { cn } from "@/lib/utils";
+import type { SimulationMetric, SimulationResult } from "@/lib/types";
+import { AutoTerm } from "@/components/auto-term";
+import { Disclosure } from "@/components/disclosure";
+import { MetricCard } from "@/components/metric-card";
+
+const money = (value: number) => `¥${value.toLocaleString("zh-CN")}`;
+const pct = (value: number) => `${Math.round(value * 1000) / 10}%`;
+
+function formatRange(metric: SimulationMetric) {
+  if (metric.unit === "元") return `${money(metric.low)} ~ ${money(metric.high)}`;
+  if (metric.unit === "%") return `${pct(metric.low)} ~ ${pct(metric.high)}`;
+  return `${metric.low} ~ ${metric.high} ${metric.unit}`;
+}
+
+export function SimulationRange({
+  result,
+  activeSourceId,
+  onSelectSource,
+}: {
+  result: SimulationResult;
+  activeSourceId: string | null;
+  onSelectSource: (sourceId: string) => void;
+}) {
+  return (
+    <SectionCard id="simulation" title="模拟可行性" hint="基于历史数据与行业基准的推算区间">
+      <div className="space-y-4 text-sm">
+        <div className="flex items-start gap-2 rounded-md bg-amber-50 p-2.5 text-xs text-amber-900">
+          <Badge className="bg-amber-200 text-amber-900">模拟</Badge>
+          <p>{result.disclaimer}</p>
+        </div>
+
+        <ul className="space-y-3">
+          {result.metrics.map((metric) => (
+            <li key={metric.key} className="space-y-1">
+              <MetricCard label={metric.label} value={formatRange(metric)} />
+              <Disclosure summary="这个区间怎么算出来的">
+                <span className="font-medium text-slate-700">推算依据：</span>
+                <AutoTerm text={metric.basis} />
+                <SourceChips
+                  ids={metric.sourceIds}
+                  activeSourceId={activeSourceId}
+                  onSelectSource={onSelectSource}
+                />
+              </Disclosure>
+            </li>
+          ))}
+        </ul>
+
+        <div
+          className={cn(
+            "rounded-md p-2.5 text-xs",
+            result.goalAssessment.achievable
+              ? "bg-emerald-50 text-emerald-900"
+              : "bg-rose-50 text-rose-900",
+          )}
+        >
+          <span className="font-medium">与目标的对照：</span>
+          {result.goalAssessment.text}
+        </div>
+
+        <Disclosure summary={`推算前提（${result.assumptions.length} 条）`}>
+          <ul className="space-y-0.5">
+            {result.assumptions.map((line) => (
+              <li key={line}>
+                · <AutoTerm text={line} />
+              </li>
+            ))}
+          </ul>
+        </Disclosure>
+      </div>
+    </SectionCard>
+  );
+}

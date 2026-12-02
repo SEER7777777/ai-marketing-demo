@@ -1,0 +1,66 @@
+"use client";
+
+import { AutoTerm } from "@/components/auto-term";
+import { Disclosure } from "@/components/disclosure";
+import { SectionCard } from "@/components/section-card";
+import { SourceChips } from "@/components/source-chips";
+import { Badge } from "@/components/ui/badge";
+import { severityTone, toneBadge } from "@/lib/tone";
+import type { Severity, StrategyItem } from "@/lib/types";
+
+const priorityLabel: Record<Severity, string> = {
+  high: "优先做",
+  medium: "可以排期",
+  low: "观察即可",
+};
+
+export function StrategyList({
+  strategies,
+  activeSourceId,
+  onSelectSource,
+}: {
+  strategies: StrategyItem[];
+  activeSourceId: string | null;
+  onSelectSource: (sourceId: string) => void;
+}) {
+  return (
+    <SectionCard 
+    id="strategy"
+    accent="violet"
+    title="策略建议" 
+    hint="内容 / 达人 / 直播 / 搜索 / 本地推 五个渠道各一条"
+    >
+      <ul className="space-y-3 text-sm">
+        {strategies.map((item) => (
+        <li key={item.id} className="rounded-md border border-slate-200 p-2.5">
+          <div className="flex items-start justify-between gap-2">
+            <div className="font-medium text-slate-900">{item.title}</div>
+            <Badge className={toneBadge[severityTone[item.priority]]}>
+              {priorityLabel[item.priority]}
+            </Badge>
+          </div>
+          <p className="mt-1 text-xs text-slate-700">
+            <span className="font-medium text-slate-800">具体动作：</span>
+            <AutoTerm text={item.action} />
+          </p>
+          <Disclosure summary="查看依据与来源">
+            <div>
+              <span className="font-medium text-slate-700">为什么：</span>
+              <AutoTerm text={item.rationale} />
+            </div>
+            <div className="mt-1">
+              <span className="font-medium text-slate-700">预期作用：</span>
+              <AutoTerm text={item.expectedEffect} />
+            </div>
+            <SourceChips
+              ids={item.sourceIds}
+              activeSourceId={activeSourceId}
+              onSelectSource={onSelectSource}
+            />
+          </Disclosure>
+        </li>
+        ))}
+      </ul>
+    </SectionCard>
+  );
+}

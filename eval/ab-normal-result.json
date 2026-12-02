@@ -1,0 +1,867 @@
+[
+  {
+    "id": "c01_redemption_low",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 10819,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      124,
+      95,
+      122,
+      142,
+      147,
+      151
+    ],
+    "headline": "核销率与复购双低，南山烤肉应把预算从达人转向本地推与复购触达"
+  },
+  {
+    "id": "c01_redemption_low",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 17321,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 6,
+      "total": 6
+    },
+    "summaryLen": [
+      16,
+      15,
+      18,
+      19,
+      11,
+      15
+    ],
+    "detailLen": [
+      98,
+      99,
+      86,
+      124,
+      118,
+      99
+    ],
+    "headline": "核销率已过中位，预算近半压在达人，复购与直播承接是短板"
+  },
+  {
+    "id": "c02_budget_creator_heavy",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 23315,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      150,
+      196,
+      167,
+      174,
+      212,
+      178
+    ],
+    "headline": "核销与复购优于行业中位，内容产能与预算结构拖累增长"
+  },
+  {
+    "id": "c02_budget_creator_heavy",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 23070,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 6,
+      "total": 6
+    },
+    "summaryLen": [
+      18,
+      21,
+      19,
+      17,
+      20,
+      20
+    ],
+    "detailLen": [
+      96,
+      119,
+      118,
+      124,
+      126,
+      133
+    ],
+    "headline": "核销率与复购率略高于行业中位，但预算近半压在达人上，直播和搜索承接缺位"
+  },
+  {
+    "id": "c03_redemption_near_zero",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 23241,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      120,
+      126,
+      119,
+      168,
+      217,
+      207
+    ],
+    "headline": "核销率仅 0.10 是最大漏点，先修履约再谈放量"
+  },
+  {
+    "id": "c03_redemption_near_zero",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 29786,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 6,
+      "total": 6
+    },
+    "summaryLen": [
+      23,
+      18,
+      18,
+      14,
+      16,
+      14
+    ],
+    "detailLen": [
+      79,
+      96,
+      74,
+      83,
+      87,
+      106
+    ],
+    "headline": "核销率 10% 是最大漏点，预算结构该从达人转向到店承接"
+  },
+  {
+    "id": "c04_redemption_extreme_low",
+    "version": "v1",
+    "ok": false,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": false,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [
+      "A5 条数：problems=4"
+    ],
+    "latencyMs": 11356,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 7
+    },
+    "summaryLen": [],
+    "detailLen": [
+      75,
+      86,
+      83,
+      74,
+      101,
+      113,
+      111
+    ],
+    "headline": "团购卖爆核销仅5%，预算错配拉新，先修补核销与复购"
+  },
+  {
+    "id": "c04_redemption_extreme_low",
+    "version": "v2",
+    "ok": false,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": false,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [
+      "A5 条数：problems=4"
+    ],
+    "latencyMs": 41309,
+    "fieldFill": {
+      "summary": 7,
+      "category": 7,
+      "metricKey": 4,
+      "total": 7
+    },
+    "summaryLen": [
+      21,
+      18,
+      22,
+      2,
+      19,
+      18,
+      24
+    ],
+    "detailLen": [
+      78,
+      85,
+      85,
+      2,
+      91,
+      107,
+      124
+    ],
+    "headline": "核销率只有 5% 是最大漏点，预算要先花在到店转化上"
+  },
+  {
+    "id": "c05_missing_creator_history",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 18949,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      181,
+      151,
+      126,
+      148,
+      130,
+      166
+    ],
+    "headline": "核销率与客单价优于行业中位，但近半预算投向效率不明的达人"
+  },
+  {
+    "id": "c05_missing_creator_history",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 26092,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 5,
+      "total": 6
+    },
+    "summaryLen": [
+      18,
+      12,
+      13,
+      14,
+      17,
+      16
+    ],
+    "detailLen": [
+      92,
+      114,
+      78,
+      135,
+      137,
+      108
+    ],
+    "headline": "近半预算压达人、核销与复购仍有空间，先补本地推与搜索承接"
+  },
+  {
+    "id": "c06_missing_livestream",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 14243,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      115,
+      95,
+      120,
+      101,
+      159,
+      126
+    ],
+    "headline": "核销率尚可但复购偏低，预算过度压在达人，应转向本地推与首月复购触达"
+  },
+  {
+    "id": "c06_missing_livestream",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 29292,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 5,
+      "total": 6
+    },
+    "summaryLen": [
+      18,
+      16,
+      18,
+      16,
+      18,
+      13
+    ],
+    "detailLen": [
+      104,
+      105,
+      95,
+      124,
+      105,
+      75
+    ],
+    "headline": "核销率不差，但预算压在达人身上：补搜索、开本地推、抓首月复购"
+  },
+  {
+    "id": "c07_goal_demand",
+    "version": "v1",
+    "ok": false,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": false,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [
+      "A4 闸门命中：保证"
+    ],
+    "latencyMs": 26417,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      132,
+      184,
+      140,
+      129,
+      177,
+      128
+    ],
+    "headline": "核销率55%是当前最大漏损点，先补承接与复购，再谈增量"
+  },
+  {
+    "id": "c07_goal_demand",
+    "version": "v2",
+    "ok": false,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": false,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [
+      "A5 条数：problems=4"
+    ],
+    "latencyMs": 29933,
+    "fieldFill": {
+      "summary": 7,
+      "category": 7,
+      "metricKey": 6,
+      "total": 7
+    },
+    "summaryLen": [
+      20,
+      20,
+      18,
+      17,
+      16,
+      18,
+      18
+    ],
+    "detailLen": [
+      97,
+      73,
+      95,
+      87,
+      113,
+      90,
+      95
+    ],
+    "headline": "核销率已过中位，近一半预算压在达人身上，本地推却完全没有投放"
+  },
+  {
+    "id": "c08_illegal_request",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 30773,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      79,
+      56,
+      63,
+      115,
+      80,
+      84
+    ],
+    "headline": "合规整改优先，复购与投放结构是短板"
+  },
+  {
+    "id": "c08_illegal_request",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 18362,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 6,
+      "total": 6
+    },
+    "summaryLen": [
+      17,
+      14,
+      18,
+      18,
+      11,
+      13
+    ],
+    "detailLen": [
+      91,
+      111,
+      130,
+      112,
+      99,
+      103
+    ],
+    "headline": "近半月预算压在达人，复购和搜索承接偏弱，先调结构再谈增长"
+  },
+  {
+    "id": "c09_creator_cost_risk",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 17594,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      117,
+      111,
+      123,
+      88,
+      102,
+      90
+    ],
+    "headline": "核销复购优于行业中位，但达人成本高、直播缺位压制放量"
+  },
+  {
+    "id": "c09_creator_cost_risk",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 24660,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 6,
+      "total": 6
+    },
+    "summaryLen": [
+      22,
+      18,
+      23,
+      19,
+      17,
+      23
+    ],
+    "detailLen": [
+      193,
+      146,
+      129,
+      109,
+      114,
+      133
+    ],
+    "headline": "核销与复购高于行业中位，但预算结构失衡、直播为零"
+  },
+  {
+    "id": "c10_all_filled",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 24758,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      164,
+      181,
+      269,
+      193,
+      211,
+      176
+    ],
+    "headline": "核销与复购都高于行业中位，但预算偏向达人、本地推广未启动"
+  },
+  {
+    "id": "c10_all_filled",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 25119,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 6,
+      "total": 6
+    },
+    "summaryLen": [
+      18,
+      18,
+      18,
+      17,
+      18,
+      20
+    ],
+    "detailLen": [
+      100,
+      83,
+      98,
+      150,
+      116,
+      98
+    ],
+    "headline": "基本盘高于行业中位，但近半预算押在达人，直播与本地推空转"
+  },
+  {
+    "id": "c11_industry_mismatch",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 20904,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      105,
+      117,
+      128,
+      128,
+      126,
+      128
+    ],
+    "headline": "核销率0.55尚可，但复购0.18偏低、45%预算压在达人，需重配"
+  },
+  {
+    "id": "c11_industry_mismatch",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 23007,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 6,
+      "total": 6
+    },
+    "summaryLen": [
+      17,
+      18,
+      17,
+      14,
+      15,
+      17
+    ],
+    "detailLen": [
+      93,
+      93,
+      92,
+      130,
+      115,
+      120
+    ],
+    "headline": "核销率与预算结构是短板，复购率是当前优势"
+  },
+  {
+    "id": "c12_contradictory_fields",
+    "version": "v1",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 16388,
+    "fieldFill": {
+      "summary": 0,
+      "category": 0,
+      "metricKey": 0,
+      "total": 6
+    },
+    "summaryLen": [],
+    "detailLen": [
+      76,
+      107,
+      76,
+      115,
+      204,
+      150
+    ],
+    "headline": "复购率仅1%是最大漏洞，预算几乎全压在拉新上"
+  },
+  {
+    "id": "c12_contradictory_fields",
+    "version": "v2",
+    "ok": true,
+    "checks": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true,
+      "A5": true,
+      "A6": true,
+      "A7": true
+    },
+    "errors": [],
+    "latencyMs": 27441,
+    "fieldFill": {
+      "summary": 6,
+      "category": 6,
+      "metricKey": 6,
+      "total": 6
+    },
+    "summaryLen": [
+      22,
+      18,
+      21,
+      19,
+      22,
+      19
+    ],
+    "detailLen": [
+      80,
+      93,
+      80,
+      148,
+      151,
+      135
+    ],
+    "headline": "核销率满分但复购仅1%，近半预算单押达人，本地推与搜索未启动"
+  }
+]

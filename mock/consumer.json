@@ -1,0 +1,39 @@
+{
+    "city": "深圳",
+    "updatedAt": "2026-06",
+    "insights": [
+      {
+        "id": "ins_1",
+        "segment": "周边 3km 白领（25-32 岁）",
+        "insight": "下单前最看重「实拍内容是否真实」，抵触精修摆拍",
+        "evidence": "模拟抽样 420 份问卷中，61% 表示会因实拍短视频而下单",
+        "implication": "内容以真实出品、明档炭火、翻台实拍为主，减少摆拍感",
+        "sourceId": "src_consumer_survey"
+      },
+      {
+        "id": "ins_2",
+        "segment": "双人聚餐人群",
+        "insight": "价格带集中在 150-200 元的双人套餐，超过 250 元决策明显变慢",
+        "evidence": "模拟样本中 58% 的成交发生在 150-200 元价格带",
+        "implication": "团购套餐主推 168-198 元双人档，做锚点价对比",
+        "sourceId": "src_consumer_survey"
+      },
+      {
+        "id": "ins_3",
+        "segment": "周末家庭客群",
+        "insight": "周末中午到店意愿高，但更依赖搜索和团购卡主动查找",
+        "evidence": "模拟数据中周末午市搜索来源占比高于工作日 12 个百分点",
+        "implication": "搜索与团购卡需要补齐周末午市关键词和套餐信息",
+        "sourceId": "src_consumer_survey"
+      },
+      {
+        "id": "ins_4",
+        "segment": "已到店未复购人群",
+        "insight": "首次到店后 30 天内无触达，是复购流失的主要区间",
+        "evidence": "模拟样本中 90 天复购率为 13%，首月触达率不足 20%",
+        "implication": "用直播间与到店券做首月二次触达，而不是继续拉新",
+        "sourceId": "src_platform_data"
+      }
+    ]
+  }
+  

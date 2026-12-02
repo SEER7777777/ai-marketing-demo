@@ -1,0 +1,30 @@
+{
+    "storeName": "炭火·南山烤肉（示例店）",
+    "industry": "餐饮-烤肉",
+    "city": "深圳",
+    "storeCount": 1,
+    "avgTicket": 120,
+    "costPerOrder": 48,
+    "monthlyBudget": 20000,
+    "goal": {
+      "metric": "gmv_redemption",
+      "metricLabel": "核销成交额",
+      "targetLiftRate": 0.2
+    },
+    "channels": [
+      { "id": "creator", "label": "达人探店", "monthlySpend": 9000, "note": "合作 6 位腰部达人，内容质量不稳定" },
+      { "id": "content", "label": "短视频自运营", "monthlySpend": 5000, "note": "每周 2-3 条，以门店实拍为主" },
+      { "id": "livestream", "label": "直播", "monthlySpend": 4000, "note": "每月 1-2 场，店员兼职出镜" },
+      { "id": "search", "label": "搜索与团购卡", "monthlySpend": 2000, "note": "仅基础团购套餐，未做关键词优化" },
+      { "id": "localpush", "label": "本地推", "monthlySpend": 0, "note": "尚未投放" }
+    ],
+    "soldOrders": 1000,
+    "redeemedOrders": 550,
+    "visitedCustomers": 500,
+    "repeatCustomers": 90,
+    "creatorHistory": null,
+    "livestreamFreq": null,
+    "weeklyContentCount": null,
+    "competitorCount": 3
+  }
+  

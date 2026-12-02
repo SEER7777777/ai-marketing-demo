@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-brand: var(--brand);
+    --color-brand-strong: var(--brand-strong);
+    --color-brand-soft: var(--brand-soft);
+    --color-brand-ink: var(--brand-ink);
+    /* 字号规范：三档体系 12 / 14 / 16，标题靠字号分层，不靠颜色 */
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1.5;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: 1.55;
+    --text-base: 1rem;
+    --text-base--line-height: 1.6;
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #f2f3f5;
+    --foreground: #1d2129;
+    --card:#ffffff;
+    --card-foreground: #1d2129;
+    --popover: #ffffff;
+    --popover-foreground: #1d2129;
+    --primary: #d91e42;
+    --primary-foreground: #ffffff;
+    --secondary: #f7f8fa;
+    --secondary-foreground: #1d2129;
+    --muted: #f7f8fa;
+    --muted-foreground: #4e5969;
+    --accent: #f2f3f5;
+    --accent-foreground: #1d2129;
+    --destructive: #f53f3f;
+    --border: #e5e6eb;
+    --input: #e5e6eb;
+    --ring: #fe2c55;
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.375rem;
+    /* 品牌色（参考抖音商家后台） */
+    --brand: #fe2c55;
+    --brand-strong: #e62649;
+    --brand-soft: #ffedf1;
+    /* 文字用的品牌红：白底上 4.98:1，达标 WCAG AA。
+       --brand 留给描边/圆点/图标这类「非文字」用途（3.68:1 对图形足够）。
+       白字压在 --brand-ink 上也是 4.98:1，所以主按钮用它做底色。 */
+    --brand-ink: #d91e42;
+
+    /* 中文字体栈：优先用系统中文字体，避免中文落到默认衬线字体 */
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui,
+      -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* ── 深色模式：本项目只做浅色，不提供深色主题 ──────────────────────────
+   这里原本有一套完整的 .dark 变量块（从 shadcn 模板带过来的），但全项目没有任何
+   地方会加上 .dark 类，也没有任何开关能切到深色，属于「写了但用不了」的假功能，
+   所以整块删掉。删掉是安全的：那套变量覆写的 33 个 --* 在 :root 里都还有定义。
+
+   ⚠ 上面第 5 行的 @custom-variant dark (&:is(.dark *)) 请保留，不要一起删。
+   它把 dark: 变体的生效条件从「系统深色偏好」改成「某个祖先带 .dark 类」。
+
+   说句实话，把这一行删掉，今天的界面**不会有任何可见变化**——因为全项目渲染出来的
+   DOM 里没有任何元素带 dark: 类（components/ui/* 里那几处 dark: 都属于当前页面没用到的
+   组件分支）。所以这不是一个"删了就立刻出事"的行。
+
+   保留它的理由是别让以后踩坑：一旦哪天有人真的在组件里写了 dark:，
+   有这一行 = 那句 dark: 永远不会生效（除非有人加 .dark 类），是"静默无效"；
+   没有这一行 = Tailwind v4 让它跟随系统深色偏好，于是开了深色的用户会看到一个
+   半深色的坏界面（语义令牌换了、硬编码的 text-slate-900 / bg-white 没换）。
+   后者比前者难查得多。
+
+   回归测试：docs/ui-review/scripts/dark-guard.mjs 会读编译产物做断言——
+   有这一行时 CSS 里是 `.dark\:xxx:is(.dark *)` 且不含 prefers-color-scheme；
+   删掉这行就会变成 @media (prefers-color-scheme: dark)，脚本随即失败。
+
+   以后真要做深色模式：先把组件里 38 处硬编码的 text-slate-900 / text-slate-800 /
+   bg-white 换成语义令牌（text-foreground / bg-card 等），再补回 .dark 变量和开关，
+   最后重新跑一遍全部对比度检查。详见 docs/ui-review/修复记录.md 第五、六节。
+   ─────────────────────────────────────────────────────────────────── */
+
+/* ── 原型视觉令牌（2026-11-17 风格迁移）────────────────────────────────
+   来源：proto/prototype.html 的 B+D 混合风格。
+   只加「视觉层」的变量与工具类，不改任何业务语义色（–-brand / -–tone-* 保持原样）。
+
+   新增的三件事：
+     1) 暖白纸感底 + 白卡 + 极浅阴影（Bento 外观）
+     2) 16px 卡片圆角（原型里 --r）
+     3) 等宽数字工具类（决策数字要对齐才能比大小）
+   ─────────────────────────────────────────────────────────────────── */
+@theme inline {
+    --color-canvas: var(--canvas);
+    --color-hairline: var(--hairline);
+    --radius-tile: 1rem;
+    --shadow-tile: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 22px -14px rgb(0 0 0 / 0.28);
+    --shadow-tile-hover: 0 2px 6px rgb(0 0 0 / 0.06), 0 16px 30px -16px rgb(0 0 0 / 0.3);
+}
+
+:root {
+    /* 页面底：原型用 #f5f5f7，比原来的 #f2f3f5 更中性、更接近纸 */
+    --canvas: #f5f5f7;
+    /* 极细分割线：比 border(#e5e6eb) 还轻，用于卡片内部 */
+    --hairline: rgb(0 0 0 / 0.06);
+}
+
+@layer utilities {
+    /* 决策数字：等宽 + 表格数字，保证多行数字右对齐能比大小 */
+    .tnum {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum";
+    }
+    /* 卡片：白底 + 16px 圆角 + 极浅阴影，hover 抬 2px */
+    .tile {
+        border-radius: var(--radius-tile);
+        background: var(--card);
+        box-shadow: var(--shadow-tile);
+        transition:
+            transform 0.18s ease,
+            box-shadow 0.18s ease,
+            border-color 0.18s ease;
+    }
+    .tile-interactive:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-tile-hover);
+    }
+    .tile-interactive:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-canvas text-foreground antialiased;
+    }
+  html {
+    @apply font-sans;
+    }
+  /* 尊重系统的「减少动效」偏好：卡片抬升、抽屉滑入全部关掉 */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+
+

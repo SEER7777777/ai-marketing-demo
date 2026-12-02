@@ -1,0 +1,55 @@
+{
+    "sources": [
+      {
+        "id": "src_industry_2026h1",
+        "name": "2026 上半年抖音生活服务餐饮行业经营基准（模拟）",
+        "publisher": "平台行业研究（模拟）",
+        "type": "industry_report",
+        "publishedAt": "2026-07",
+        "credibility": "high",
+        "version": "v2026.07",
+        "note": "用于行业基准对比"
+      },
+      {
+        "id": "src_competitor_tracking",
+        "name": "同商圈竞品内容与投放动态跟踪（模拟）",
+        "publisher": "第三方门店监测（模拟）",
+        "type": "competitor_tracking",
+        "publishedAt": "2026-06-30",
+        "credibility": "medium",
+        "version": "v2026.06.30",
+        "note": "基于公开可见内容统计，存在滞后"
+      },
+      {
+        "id": "src_consumer_survey",
+        "name": "深圳餐饮消费者到店决策调研（模拟）",
+        "publisher": "消费者调研（模拟）",
+        "type": "consumer_survey",
+        "publishedAt": "2026-06",
+        "credibility": "medium",
+        "version": "v2026.06",
+        "note": "样本量 420，非全量"
+      },
+      {
+        "id": "src_platform_data",
+        "name": "商家自报经营数据",
+        "publisher": "商家填写",
+        "type": "platform_data",
+        "publishedAt": "2026-07",
+        "credibility": "medium",
+        "version": "v1",
+        "note": "商家自报，存在口径误差"
+      },
+      {
+        "id": "src_creator_benchmark",
+        "name": "探店达人合作成本参考（模拟）",
+        "publisher": "行业报价聚合（模拟）",
+        "type": "industry_report",
+        "publishedAt": "2026-05",
+        "credibility": "low",
+        "version": "v2026.05",
+        "note": "样本较少，报价波动大"
+      }
+    ]
+  }
+  

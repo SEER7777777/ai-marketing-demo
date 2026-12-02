@@ -1,0 +1,45 @@
+{
+    "updatedAt": "2026-06-30",
+    "competitors": [
+      {
+        "id": "comp_a",
+        "name": "A 家炭火烤肉（同商圈 0.8km）",
+        "distanceKm": 0.8,
+        "avgTicket": 108,
+        "groupDealPrice": 168,
+        "rating": 4.6,
+        "creatorCount30d": 14,
+        "livestreamPerMonth": 8,
+        "contentFocus": "达人矩阵 + 高频直播，主推双人套餐",
+        "threatLevel": "high",
+        "sourceId": "src_competitor_tracking"
+      },
+      {
+        "id": "comp_b",
+        "name": "B 家韩式烤肉（同商圈 1.2km）",
+        "distanceKm": 1.2,
+        "avgTicket": 138,
+        "groupDealPrice": 228,
+        "rating": 4.4,
+        "creatorCount30d": 5,
+        "livestreamPerMonth": 2,
+        "contentFocus": "主打环境与聚餐场景，客单价偏高",
+        "threatLevel": "medium",
+        "sourceId": "src_competitor_tracking"
+      },
+      {
+        "id": "comp_c",
+        "name": "C 家自助烤肉（同商圈 1.6km）",
+        "distanceKm": 1.6,
+        "avgTicket": 79,
+        "groupDealPrice": 99,
+        "rating": 4.2,
+        "creatorCount30d": 1,
+        "livestreamPerMonth": 0,
+        "contentFocus": "低价自助，靠价格吸引学生客群",
+        "threatLevel": "low",
+        "sourceId": "src_competitor_tracking"
+      }
+    ]
+  }
+  

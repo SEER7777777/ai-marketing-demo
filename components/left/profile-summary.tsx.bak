@@ -1,0 +1,64 @@
+"use client";
+
+import { SectionCard } from "@/components/section-card";
+import type { MerchantProfile } from "@/lib/types";
+
+function percent(value: number | null) {
+  return value === null ? "未填写" : `${Math.round(value * 1000) / 10}%`;
+}
+
+function money(value: number | null) {
+  return value === null ? "未填写" : `¥${value.toLocaleString("zh-CN")}`;
+}
+
+/**
+ * 实时汇总：把当前 profile 的所有字段显示出来。
+ * 作用有两个：① 验证表单状态真的在变；② 第 5 步要追问的「未填写」项一目了然。
+ */
+export function ProfileSummary({ profile }: { profile: MerchantProfile }) {
+  const channelTotal = profile.channels.reduce((sum, c) => sum + (c.monthlySpend ?? 0), 0);
+
+  const rows: { label: string; value: string }[] = [
+    { label: "客单价", value: money(profile.avgTicket) },
+    { label: "每单变动成本", value: money(profile.costPerOrder) },
+    { label: "毛利率（自动算）", value: percent(profile.grossMarginRate) },
+    { label: "月预算", value: money(profile.monthlyBudget) },
+    {
+      label: "目标",
+      value:
+        profile.goal.targetLiftRate === null
+          ? "未填写"
+          : `${profile.goal.metricLabel} +${percent(profile.goal.targetLiftRate)}`,
+    },
+    {
+      label: "售出 / 核销单数",
+      value: `${profile.soldOrders ?? "未填写"} / ${profile.redeemedOrders ?? "未填写"}`,
+    },
+    {
+      label: "到店 / 复购客数",
+      value: `${profile.visitedCustomers ?? "未填写"} / ${profile.repeatCustomers ?? "未填写"}`,
+    },
+    { label: "核销率（自动算）", value: percent(profile.redemptionRate) },
+    { label: "复购率（自动算）", value: percent(profile.repeatRate) },
+    { label: "渠道合计", value: money(channelTotal) },
+    { label: "达人合作历史", value: profile.creatorHistory ?? "未填写" },
+    { label: "直播频次", value: profile.livestreamFreq ?? "未填写" },
+    {
+      label: "每周内容条数",
+      value: profile.weeklyContentCount === null ? "未填写" : String(profile.weeklyContentCount),
+    },
+  ];
+
+  return (
+    <SectionCard title="当前数据（实时）" hint="左侧任何一格改动，这里立刻刷新">
+      <dl className="space-y-1.5 text-xs">
+        {rows.map((row) => (
+          <div key={row.label} className="flex items-center justify-between gap-3">
+            <dt className="text-slate-500">{row.label}</dt>
+            <dd className="font-medium text-slate-900">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </SectionCard>
+  );
+}

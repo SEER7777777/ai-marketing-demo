@@ -1,0 +1,130 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { SectionCard } from "@/components/section-card";
+import { SLOT_DEFINITIONS, answerLabel, getMissingSlots, toPatch } from "@/lib/engine/followup";
+import { SLOT_SOURCE_CHANNEL, extractSlots } from "@/lib/engine/extract";
+import type { MerchantProfile, SlotField } from "@/lib/types";
+
+/**
+ * 关键信息确认区（原「AI 追问」）。
+ *
+ * 为什么不再叫「AI 追问」：这三个槽位的判定是 value === null 加备注正则，
+ * 是确定性规则，没有模型参与。名字必须和实现一致，否则演示时一句话就被问穿。
+ *
+ * 两个设计要点（未变）：
+ * 1) 状态从 profile 推导，不额外存对话记录。
+ * 2) 「值从哪来」也不存状态：重新跑 extractSlots 和当前值比对即可。
+ */
+export function SlotChat({
+  profile,
+  onPatch,
+}: {
+  profile: MerchantProfile;
+  onPatch: (patch: Partial<MerchantProfile>) => void;
+}) {
+  const missing = getMissingSlots(profile);
+  const currentField = missing[0]?.field;
+  const guessed = extractSlots(profile);
+
+  /** 这个槽位对应哪条渠道备注 */
+  const noteOf = (field: SlotField) =>
+    profile.channels.find((channel) => channel.id === SLOT_SOURCE_CHANNEL[field])?.note ?? "";
+
+  /** 当前值是否等于从备注读出来的值（是 → 显示成"系统预填"） */
+  const fromNote = (field: SlotField) => {
+    const guess = guessed[field];
+    if (guess === undefined) return false;
+    return String(guess) === String(profile[field]);
+  };
+
+  /** 已填入的行里，有几项是从备注自动读出来的 */
+  const inferredCount = SLOT_DEFINITIONS.filter(
+    (slot) => !missing.some((m) => m.field === slot.field) && fromNote(slot.field),
+  ).length;
+
+  const hint =
+    missing.length > 0
+      ? `还有 ${missing.length} 项待确认`
+      : inferredCount > 0
+        ? `${inferredCount} 项由渠道备注自动读取，请核对`
+        : "关键信息已全部确认";
+
+  return (
+    <SectionCard title="关键信息确认" hint={hint}>
+      <div className="space-y-3 text-xs">
+        <p className="text-slate-500">
+          这三项不在上面的表单里。系统会先从你的渠道备注里读取，读不出来才来问你。
+        </p>
+
+        {SLOT_DEFINITIONS.map((slot) => {
+          const answered = !missing.some((m) => m.field === slot.field);
+          const isCurrent = currentField === slot.field;
+          const inferred = answered && fromNote(slot.field);
+
+          return (
+            <div key={slot.field} className="space-y-1.5">
+              <div className="flex items-start gap-2">
+                <span
+                  className={`rounded-md px-2 py-0.5 text-xs text-white ${
+                    answered ? "bg-slate-400" : "bg-brand"
+                  }`}
+                >
+                  {answered ? "已填入" : isCurrent ? "待确认" : "排队中"}
+                </span>
+                <p className="text-slate-800">{slot.question}</p>
+              </div>
+
+              {answered ? (
+                <div className="space-y-1 pl-8">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-600">
+                      {inferred ? "系统根据渠道备注预填：" : "你的回答："}
+                      <span className="font-medium text-slate-900">
+                        {answerLabel(slot, profile)}
+                      </span>
+                    </span>
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => onPatch(toPatch(slot.field, null))}
+                    >
+                      {inferred ? "改" : "重答"}
+                    </Button>
+                  </div>
+                  {inferred ? (
+                    <p className="text-slate-400">依据备注：{noteOf(slot.field) || "（备注为空）"}</p>
+                  ) : null}
+                </div>
+              ) : isCurrent ? (
+                <div className="space-y-1.5 pl-8">
+                  <div className="flex flex-wrap gap-1.5">
+                    {slot.options.map((option) => (
+                      <Button
+                        key={String(option.value)}
+                        variant="outline"
+                        size="xs"
+                        onClick={() => onPatch(toPatch(slot.field, option.value))}
+                      >
+                        {option.label}
+                      </Button>
+                    ))}
+                  </div>
+                  <p className="text-slate-500">为什么问：{slot.why}</p>
+                </div>
+              ) : (
+                <p className="pl-8 text-slate-400">回答上一条后继续</p>
+              )}
+            </div>
+          );
+        })}
+
+        {missing.length === 0 ? (
+          <div className="rounded-md bg-emerald-50 p-2 text-emerald-800">
+            {SLOT_DEFINITIONS.length} 项关键信息已齐 ✓ 中栏的诊断、策略、预算与评分都按这几项计算。
+          </div>
+        ) : null}
+      </div>
+    </SectionCard>
+  );
+}

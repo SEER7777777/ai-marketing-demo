@@ -1,0 +1,16 @@
+{
+    "industry": "餐饮-烤肉",
+    "city": "深圳",
+    "period": "2026-01 ~ 2026-06（模拟数据）",
+    "benchmarks": {
+      "avgTicket": { "label": "客单价", "unit": "元", "p50": 95, "p75": 135, "better": "high" },
+      "redemptionRate": { "label": "核销率", "unit": "%", "p50": 0.46, "p75": 0.62, "better": "high" },
+      "repeatRate": { "label": "90 天复购率", "unit": "%", "p50": 0.13, "p75": 0.24, "better": "high" },
+      "roi": { "label": "投放 ROI", "unit": "x", "p50": 1.6, "p75": 2.4, "better": "high" },
+      "cac": { "label": "获客成本", "unit": "元", "p50": 32, "p75": 21, "better": "low" },
+      "creatorCostPerPost": { "label": "探店达人单条成本", "unit": "元", "p50": 1500, "p75": 2600, "better": "low" },
+      "contentWeeklyPosts": { "label": "每周内容条数", "unit": "条", "p50": 3, "p75": 6, "better": "high" },
+      "localPushCpm": { "label": "本地推千次曝光成本", "unit": "元", "p50": 28, "p75": 19, "better": "low" }
+    },
+    "sourceId": "src_industry_2026h1"
+  }
