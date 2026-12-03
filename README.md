@@ -128,13 +128,20 @@ pnpm test:online   # 联网组：主评测集 + 对抗集
 
 ## 文档索引
 
+产品层文档（PRD）在 [`prd/`](prd/)，先读 [`prd/00_README.md`](prd/00_README.md) 这份文档地图。
+
 | 文档 | 内容 |
 |---|---|
+| [`prd/01_一页纸PRD.md`](prd/01_一页纸PRD.md) | MVP 立项稿：给谁做、解决什么、这版做什么、不做什么 |
+| [`prd/02_原型验证记录.md`](prd/02_原型验证记录.md) | 三条待验假设怎么验的、结论是什么、什么没验到 |
+| [`prd/03_交付级PRD.md`](prd/03_交付级PRD.md) | **当前权威版**：完整需求、功能详述、非功能、验收标准 |
+| [`prd/05_决策记录_ADR.md`](prd/05_决策记录_ADR.md) | 关键取舍的来龙去脉（为什么规则兜底、为什么不做 RAG） |
+| [`prd/06_事实源索引.md`](prd/06_事实源索引.md) | 每个数字的唯一出处 + 复核日期 |
+| [`prd/90_竞品分析.md`](prd/90_竞品分析.md) | 具名产品、价格、来源链接、完整矩阵 |
 | [`docs/architecture.md`](docs/architecture.md) | 信息架构、组件树、三屏状态机的推导过程 |
 | [`docs/demo-script.md`](docs/demo-script.md) | 3 分钟演示脚本 + 9 个预设问答 |
 | [`docs/design-guide-v2.md`](docs/design-guide-v2.md) | 设计规范：字号、按钮、分区色、无障碍 |
 | [`docs/ui-review/UI-UX审核报告.md`](docs/ui-review/UI-UX审核报告.md) | 逐条 UX 审核 + 修复记录 |
-| [`docs/ui-review/修复记录.md`](docs/ui-review/修复记录.md) | 每个视觉问题的修复过程 |
 | [`eval/ab-v1-v2.md`](eval/ab-v1-v2.md) | prompt A/B 实验记录 |
 | [`eval/rubric.md`](eval/rubric.md) | 评测评分标准 |
 | [`eval/adversarial-badcase.md`](eval/adversarial-badcase.md) | 对抗用例的失败案例复盘 |
@@ -145,3 +152,6 @@ pnpm test:online   # 联网组：主评测集 + 对抗集
 - 只做单店；多店要逐店分摊，评分卡的「执行难度」会失真
 - prompt A/B 每版只跑一遍，n=12，属于方向性证据，不是统计显著
 - 越界提问的判定基于关键词 + 规则，不是语义模型，会误伤少数正常表述
+- 实现侧没有任何埋点（缺口 G1），真实采纳率无法测量，只能靠模拟数据集
+
+> PRD 文档原先放在仓库外，2026-12-03 收进 `prd/`，同时把文档内 60 余处 `web/` 相对路径改为仓库根相对路径，避免点开链接失效。历史版本在 [`prd/_archive/`](prd/_archive/)。
