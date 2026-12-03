@@ -58,6 +58,33 @@ type RunStatus = "idle" | "loading" | "awaiting" | "ok" | "failed";
  */
 type View = "onboarding" | "running" | "result";
 
+/**
+ * 读接口响应，把「服务器返回了 HTML」这件事翻译成人能看懂的话。
+ *
+ * 为什么需要它：直接 `await res.json()` 时，如果服务器吐的是 HTML 错误页，
+ * 浏览器只会抛一句 `Unexpected token '<', "<!doctype "... is not valid JSON`。
+ * 这句话对使用者毫无信息量 —— 真正的原因（哪个字段崩了、编译失败了）
+ * 全被埋在那份 HTML 里，看不到。
+ *
+ * 所以这里先把正文读成文本，能解析就解析；解析不了就带上状态码和正文片段，
+ * 让人一眼看出「不是前端拿错数据，是服务端没正常返回」。
+ */
+async function readJson<T>(res: Response, tag: string): Promise<T> {
+  const text = await res.text();
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    const looksHtml = text.trimStart().startsWith("<");
+    const preview = text.replace(/\s+/g, " ").trim().slice(0, 160);
+    throw new Error(
+      looksHtml
+        ? `${tag} 返回了 HTML 而不是 JSON（HTTP ${res.status}）。` +
+          `通常是服务端报错或编译失败，请查看终端/日志。正文开头：${preview}`
+        : `${tag} 返回的不是合法 JSON（HTTP ${res.status}）。正文开头：${preview}`,
+    );
+  }
+}
+
 export function CopilotShell() {
   const [profile, setProfile] = useState<MerchantProfile>(() => withExtractedSlots(merchant));
   const [activeSourceId, setActiveSourceId] = useState<string | null>(null);
@@ -120,6 +147,17 @@ export function CopilotShell() {
 
   const hydratedRef = useRef(false);
 
+  /**
+   * 上一次已经记进成本面板的 Agent 累计用量。
+   * Agent 提问暂停后 usage 会累计着续跑，成本面板必须记「增量」，
+   * 所以这里存一个快照，用来和新 usage 相减。新开一次诊断时清零。
+   */
+  const lastAgentUsageRef = useRef<{
+    promptTokens: number;
+    completionTokens: number;
+    cacheHitTokens: number;
+  } | null>(null);
+
   useEffect(() => {
     if (hydratedRef.current) return;
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -158,6 +196,8 @@ export function CopilotShell() {
     setDrawer(null);
     setActiveTile(null);
     setView("onboarding");
+    /* 用量快照跟着这一轮结果一起作废，下一次 Agent 从零开始记增量 */
+    lastAgentUsageRef.current = null;
   };
 
   const resetProfile = () => {
@@ -203,7 +243,12 @@ export function CopilotShell() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ profile: derivedProfile }),
       });
-      const data = await res.json();
+      const data = await readJson<{
+        ok: boolean;
+        diagnosis?: DiagnosisResult;
+        meta?: { model?: string; promptVersion?: string; latencyMs?: number; usage?: unknown };
+        errors?: string[];
+      }>(res, "单次模型版 /api/diagnose");
 
       if (data?.ok && data.diagnosis) {
         setSingleDiagnosis(data.diagnosis as DiagnosisResult);
@@ -240,6 +285,30 @@ export function CopilotShell() {
       )}s · ${run.usage.totalTokens} tokens`,
     );
 
+    /* 成本记账：不管是暂停、成功还是降级，只要真调过模型就要记。
+       三态各 return 一次，所以记账放在这里，一处写、三处都覆盖。
+
+       ⚠ 必须按**增量**记，不能整份 usage 记：
+       Agent 提问后暂停再续跑时，续跑的 usage 是在 session.usage 上继续累加的，
+       整份记会把暂停前那一段算两遍。lastAgentUsageRef 存上一次记过的快照。 */
+    const prev = lastAgentUsageRef.current;
+    const now = run.usage;
+    const delta = {
+      promptTokens: now.promptTokens - (prev?.promptTokens ?? 0),
+      completionTokens: now.completionTokens - (prev?.completionTokens ?? 0),
+      cacheHitTokens: now.cacheHitTokens - (prev?.cacheHitTokens ?? 0),
+    };
+    lastAgentUsageRef.current = {
+      promptTokens: now.promptTokens,
+      completionTokens: now.completionTokens,
+      cacheHitTokens: now.cacheHitTokens,
+    };
+
+    /* token 有增长才记一笔，避免「0 增长」也往面板里塞一次调用 */
+    if (delta.promptTokens > 0 || delta.completionTokens > 0) {
+      setCostRun({ id: `agent-${Date.now()}`, model: now.model, usage: delta });
+    }
+
     /* ① 暂停：Agent 要问一个问题 */
     if (run.status === "need_input" && run.pending) {
       setPending(run.pending);
@@ -253,7 +322,6 @@ export function CopilotShell() {
     if (run.status === "done") {
       setSource("agent");
       setStatus("ok");
-      setCostRun({ id: `agent-${Date.now()}`, model: null, usage: run.usage });
       return;
     }
 
@@ -273,6 +341,8 @@ export function CopilotShell() {
     setPending(null);
     setSingleDiagnosis(null);
     setAgentRun(null);
+    /* 全新一轮诊断：上一次的用量快照作废，否则增量会算成负数 */
+    lastAgentUsageRef.current = null;
 
     try {
       const res = await fetch("/api/agent", {
@@ -280,7 +350,10 @@ export function CopilotShell() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ profile: derivedProfile }),
       });
-      const data = (await res.json()) as { ok: boolean; run?: AgentRun; error?: string };
+      const data = await readJson<{ ok: boolean; run?: AgentRun; error?: string }>(
+        res,
+        "Agent 版 /api/agent",
+      );
 
       if (data?.ok && data.run) {
         handleAgentRun(data.run);
@@ -312,7 +385,10 @@ export function CopilotShell() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId: current.sessionId, value }),
       });
-      const data = (await res.json()) as { ok: boolean; run?: AgentRun; error?: string };
+      const data = await readJson<{ ok: boolean; run?: AgentRun; error?: string }>(
+        res,
+        "Agent 续跑 /api/agent/resume",
+      );
 
       if (data?.ok && data.run) {
         /* 把答案回填进表单：商户会看到那一格被自动填上 */

@@ -70,6 +70,14 @@ export interface AgentUsage {
   /** 其中命中上下文缓存的输入 token（平台没返回就是 0） */
   cacheHitTokens: number;
   latencyMs: number;
+  /**
+   * 这次运行实际用的模型名，由第一次模型调用的返回里取。
+   * 为什么记在 usage 里而不是 AgentRun 顶层：
+   *   ① 续跑（resume）时 usage 跟会话一起存，模型名能自动带过来，不用另存一份；
+   *   ② 成本面板只需要「模型名 + token」两样东西，放一起少传一个字段。
+   * 一次都没调成模型（比如第一轮就超时降级）时是 null —— 拿不到就别瞎猜。
+   */
+  model: string | null;
 }
 
 /**
@@ -144,4 +152,6 @@ export const EMPTY_USAGE: AgentUsage = {
   totalTokens: 0,
   cacheHitTokens: 0,
   latencyMs: 0,
+  /* 还没调过模型，所以没有模型名。成本面板会把它算进「未配置价格」，不会算成 ¥0 */
+  model: null,
 };

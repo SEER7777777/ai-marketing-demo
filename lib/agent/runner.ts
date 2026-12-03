@@ -258,6 +258,10 @@ async function runLoop(state: LoopState): Promise<AgentRun> {
     state.usage.totalTokens += tokens.total;
     state.usage.cacheHitTokens += tokens.cacheHit;
     state.usage.latencyMs = Date.now() - state.startedAt;
+    /* 记下这次实际用的模型名，成本面板靠它查单价。
+       每次成功调用都覆盖一遍：真出现换模型的情况，以最后一次为准，
+       因为面板算的是「这次运行花了多少钱」。 */
+    state.usage.model = result.model;
 
     const calls = result.message.tool_calls ?? [];
     messages.push(result.message);

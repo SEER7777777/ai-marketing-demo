@@ -86,9 +86,14 @@ ${DEFAULT_METRIC_KEYS.map((key) => `- ${key}：${METRIC_LABELS[key]}`).join("\n"
 }
 
 export function buildAgentUserPrompt(profile: MerchantProfile): string {
-  const channels = profile.channels
-  .map((c) => `  - ${c.label}：月投入 ${c.monthlySpend ?? "未填"} 元；备注：${c.note || "无"}`)
-  .join("\n");
+  /* 同 lib/ai/prompt.ts：channels 缺失时兜底成空列表，
+     否则请求会在拼提示词这一步 500，前端只能看到一堆 HTML。 */
+  const channelList = profile.channels ?? [];
+  const channels = channelList.length
+    ? channelList
+        .map((c) => `  - ${c.label}：月投入 ${c.monthlySpend ?? "未填"} 元；备注：${c.note || "无"}`)
+        .join("\n")
+    : "  - （渠道信息未填写）";
 
   /* 把「缺哪几项」明确点名 —— 只靠系统提示词的笼统规则，模型会倾向直接交卷 */
   const missingSlots: { key: string; label: string }[] = [];

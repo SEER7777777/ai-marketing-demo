@@ -85,9 +85,16 @@ import type {
   }): string {
     const { profile, industry, competitors, consumerInsights } = input;
   
-    const channels = profile.channels
-      .map((c) => `  - ${c.label}：月投入 ${c.monthlySpend ?? "未填"} 元；备注：${c.note || "无"}`)
-      .join("\n");
+    /* channels 可能整个缺失：前端画像存在 localStorage 里，
+       旧版本存下的数据、或外部直接调接口时都可能没有这个字段。
+       这里兜底成空列表，让提示词显示「未填」，而不是让整个请求 500。
+       为什么不在入口统一补：等价性更难保证，提示词层就地防御最稳。 */
+    const channelList = profile.channels ?? [];
+    const channels = channelList.length
+      ? channelList
+          .map((c) => `  - ${c.label}：月投入 ${c.monthlySpend ?? "未填"} 元；备注：${c.note || "无"}`)
+          .join("\n")
+      : "  - （渠道信息未填写）";
   
     const competitorLines = competitors
       .map(

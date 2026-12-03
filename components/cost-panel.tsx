@@ -31,8 +31,12 @@ export function CostPanel({ run }: { run: CostRunInput | null }) {
   const hydratedRef = useRef(false);
   const seenIdRef = useRef<string | null>(null);
 
-  /* 挂载时读回累计值 */
+  /* 挂载时读回累计值。
+     ⚠ 必须只执行一次：开发模式下 React 会把 effect 跑两遍（StrictMode），
+     第二次读回的仍是旧的 localStorage 值，会把刚累加进去的金额覆盖回 0
+     —— 表现为「最近一次有金额，但累计调用 0 次、累计花费 ¥0」。 */
   useEffect(() => {
+    if (hydratedRef.current) return;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) setSummary({ ...EMPTY_SUMMARY, ...(JSON.parse(raw) as Partial<CostSummary>) });
