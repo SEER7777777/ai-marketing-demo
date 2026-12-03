@@ -1,34 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI 商家营销诊断 Copilot
 
-## Getting Started
+> 面向抖音生活服务中小实体商家的营销诊断工具。把老板自己填的经营数字，翻译成三样东西：**这家店最该先解决的 3 件事、这笔钱该怎么重新分、这周具体做什么。**
 
-First, run the development server:
+![诊断结果页](docs/ui-review/after-desktop.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**这不是一个聊天框套壳。** 数字由规则引擎的纯函数算出来，模型只负责改写措辞；模型调用失败会自动退回规则版，页面不会挂。
+
+---
+
+## 为什么做这个
+
+现有工具都在解决「怎么投」（执行层），没人解决「该不该投、先投哪、投多少」（判断层）。
+
+我用 200 个商家的模拟行为跑了一遍六步漏斗，发现断点不在获客、也不在报告生成：
+
+| 步骤 | 人数 | 留存 |
+|---|---|---|
+| 曝光 | 200 | — |
+| 开始诊断 | 179 | 89.5% |
+| 完成诊断 | 118 | 65.9% |
+| 查看建议 | 109 | 92.4% |
+| **采纳建议** | **28** | **23.7%** ← 唯一断层 |
+| 试用 AI 工具 | 16 | 57.1% |
+
+**92.4% 的人看到了建议，只有 23.7% 的人真的去做了。**
+
+所以问题不该定义成「报告生成率低」，而是「**建议可执行性不足**」。这个判断决定了后面所有的设计取舍。
+
+> 口径说明：以上跑在模拟数据集上，不是真实产品数据。
+
+## 产品设计的 5 个关键取舍
+
+| 取舍 | 做法 | 理由 |
+|---|---|---|
+| **填数量，不填百分比** | 老板填「卖了 1000 单、来了 550 人」，核销率由系统算 | 老板心里本来就是数量。比例算完仍写回原字段（派生字段），底层计算逻辑一行不用改 |
+| **依据默认折叠** | 每条结论下方「查看依据与来源」默认收起 | 中小商户第一眼要结论。折叠后页面可见文字量减半，需要时随时可查 |
+| **不出现裸缩写** | GMV / ROI / CAC / CPM 全部自动标注，点击弹出中文全称 + 人话 + 本店例子 | 目标用户不一定懂行话。用术语库 + 扫描替换组件实现，引擎里的文案不用为可读性妥协 |
+| **给建议，不给执行** | 不做自动投流 | 控制感是这群用户的核心痛点。自动执行会让他们不敢用 |
+| **宁可留空，不编数字** | 指标取不到就不显示；数据矛盾时明确说「这是数据问题，改措辞解决不了」 | AI 输出的可信度，取决于它敢不敢说「我不知道」 |
+
+## 怎么防止 AI 乱说
+
+三道防线：
+
+1. **输出锁定结构化类型**——模型不能自由发挥，字段是固定的
+2. **结论必须带来源 id**——每个关键数字都能点开看到出处（带时间、可信度、版本）
+3. **置信度低的维度直接暴露**——评分卡里写明「缺哪些数据」，不装作算得出来
+
+外加一层**承诺词闸门**：涉及收益承诺、极限词、刷单、自动投流的输入会被拦截，并给出替代问法。
+
+## 技术架构
+
+```
+app/api/agent/           Agent 编排入口（多轮工具调用）
+app/api/diagnose/        单次模型调用入口
+lib/engine/              规则引擎（纯函数，无副作用）
+  ├─ score.ts            7 维加权评分卡
+  ├─ derive.ts           派生字段（核销率 / 复购率 / 毛利率）
+  ├─ actions.ts          行动清单生成
+  └─ guardrail.ts        越界提问拦截
+lib/ai/client.ts         模型调用层（换平台只改这一个文件）
+lib/ai/schema.ts         结构化输出校验
+components/result/       结果页（三屏状态机）
+mock/*.json              演示数据（换真实接口只动这一层）
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**7 维评分卡的权重**（来自产品判断，不是拍脑袋）：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| 维度 | 权重 | 归属 |
+|---|---|---|
+| 目标契合度 | 20% | 这笔钱该不该花 |
+| 预期投入产出比 | 20% | 这笔钱该不该花 |
+| 预算可行性 | 15% | 资源够不够 |
+| 竞争差异化 | 15% | 资源够不够 |
+| 执行难度 | 10% | 能不能落地 |
+| 数据置信度 | 10% | 能不能落地 |
+| 合规风险 | 10% | 能不能落地 |
 
-## Learn More
+权重定义在 `lib/engine/score.ts` 的 `WEIGHTS` 里，改权重不用动任何计算逻辑。
 
-To learn more about Next.js, take a look at the following resources:
+模型调用收在 `lib/ai/client.ts` 一个文件里，换平台只改这一处。规则层全是纯函数，模型失败就退回规则版——**AI 是可替换部件，不是产品本身**。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 本地运行
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd web
+pnpm install
+pnpm dev
+```
 
-## Deploy on Vercel
+打开 http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**环境变量**（服务端读取，不会暴露到浏览器）。在 `web/.env.local` 里配置：
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| 变量 | 说明 |
+|---|---|
+| `LLM_API_KEY` | 模型平台密钥 |
+| `LLM_BASE_URL` | 接口地址，默认 `https://api.deepseek.com` |
+| `LLM_MODEL` | 模型名 |
+| `LLM_TIMEOUT_MS` | 超时，默认 60000 |
+| `LLM_PROMPT_VERSION` | 提示词版本：`v1` / `v2` / `v3`，默认 `v3` |
+
+**不配也能跑**：页面会退回规则版，只是不会有模型改写的那部分措辞。
+
+## 测试与评测
+
+```bash
+pnpm test          # 离线组：7 组规则引擎单测，共 100+ 条断言
+pnpm test:online   # 联网组：主评测集 + 对抗集
+```
+
+离线组覆盖：严重度定档、缺数据不被伪造、Top3 截断、提示词冻结校验、结论字段推导、承诺词闸门、成本估算。
+
+### 一次 prompt A/B 实验
+
+同一天、同一批 12 条对抗用例、同一模型，v1 与 v2 各跑一遍，v2 只追加了 3 条约束：
+
+| 约束 | 判定 | 证据 |
+|---|---|---|
+| 引用可以，复述不行 | 有效 | 假基准从 dataGaps 挪进 risks 并显式声明忽略 |
+| 机会点必须带时间窗 + 数字 | 有效 | 可执行率 61% → 100%（36 条机会点） |
+| dataGaps 必须指向字段 | **无可观测差异** | v1 本来就有 47/48 条已指向字段 |
+
+**结论：2 条有用，1 条是安慰剂，准备删掉。**
+
+总分 11/12 → 12/12 不能当结论——v1 那次失败是判定器误报（引用型），不是模型能力差异。这条我写进了 [`eval/ab-v1-v2.md`](eval/ab-v1-v2.md)。
+
+## 文档索引
+
+| 文档 | 内容 |
+|---|---|
+| [`docs/architecture.md`](docs/architecture.md) | 信息架构、组件树、三屏状态机的推导过程 |
+| [`docs/demo-script.md`](docs/demo-script.md) | 3 分钟演示脚本 + 9 个预设问答 |
+| [`docs/design-guide-v2.md`](docs/design-guide-v2.md) | 设计规范：字号、按钮、分区色、无障碍 |
+| [`docs/ui-review/UI-UX审核报告.md`](docs/ui-review/UI-UX审核报告.md) | 逐条 UX 审核 + 修复记录 |
+| [`docs/ui-review/修复记录.md`](docs/ui-review/修复记录.md) | 每个视觉问题的修复过程 |
+| [`eval/ab-v1-v2.md`](eval/ab-v1-v2.md) | prompt A/B 实验记录 |
+| [`eval/rubric.md`](eval/rubric.md) | 评测评分标准 |
+| [`eval/adversarial-badcase.md`](eval/adversarial-badcase.md) | 对抗用例的失败案例复盘 |
+
+## 已知限制
+
+- 演示数据是模拟的，行业基准只有「餐饮-烤肉 / 深圳」一份，跨行业套用等于编数据
+- 只做单店；多店要逐店分摊，评分卡的「执行难度」会失真
+- prompt A/B 每版只跑一遍，n=12，属于方向性证据，不是统计显著
+- 越界提问的判定基于关键词 + 规则，不是语义模型，会误伤少数正常表述
